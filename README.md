@@ -7,12 +7,12 @@ Our project focuses on the Union-Find (also known as Disjoint Set Union) data st
 
 This repository outlines the code used for our micro-presentation on union-find for molecular cluster detection. 
 
-This github repository contains the `Union_Find_Demo.ipynb `file, which holds the primary code used for this project. Additionally, the `Requirements.txt` file _____
+This GitHub repository contains the `Union_Find_Demo.ipynb `file, which holds the primary code used for this project. Additionally, the `Requirements.txt` file contains the necessary packages to run the file, which can all be installed with a single command: 'pip install -r Requirements.txt.'
 
 This code uses the libraries `pandas` and `numpy`. 
 
 ## The Data
-To aid in demoing our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (NEED TO ADD CITATION). Specifically, we used the `Crisprgeneeffect` from their publication repository. 
+To aid in demonstrating our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (refer to the Notes section below). Specifically, we used the `CRISPRGeneEffect` from their publication repository. 
 
 ## The Code
 For our implementation, we designed a `Unionfind` class with three methods: `find(x)`, `union(x, y)`, and `get_components`. 
@@ -65,4 +65,4 @@ Our additional `get_components` method returns a list of all elements by their r
 
 ### Notes
 
-Due the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for Github (rejects any file over 100 MB), we were unable to upload the full data file. Instead we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
+Due to the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for GitHub (rejects any file over 100 MB), we were unable to upload the full data file. Instead, we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
