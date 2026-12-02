@@ -1,0 +1,64 @@
+# Union-Find for Molecular Cluster Detection 
+###  CHEM 274B Micropresentation <BR> 
+Shivali Kanwar, Sia Puri, Monica Wang, and Danielle Borgonia
+
+## Project and Repository Overview
+Our project focuses on the Union-Find (also known as Disjoint Set Union) data structure and its uses for molecular cluster detection. This data structure provides a mechanism to manage two (or more) disjoint sub-sets. In this demo, we implement the `find(x)`, `union(x, y)`, and `get_components` methods. 
+
+This repository outlines the code used for our micro-presentation on union-find for molecular cluster detection. 
+
+This github repository contains the `Union_Find_Demo.ipynb `file, which holds the primary code used for this project. Additionally, the `Requirements.txt` file _____
+
+This code uses the libraries `pandas` and `numpy`. 
+
+## The Data
+To aid in demoing our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (NEED TO ADD CITATION). Specifically, we used the `Crisprgeneeffect` from their publication repository. 
+
+## The Code
+For our implementation, we designed a `Unionfind` class with three methods: `find(x)`, `union(x, y)`, and `get_components`. 
+### `find(x)`
+```python
+def find(self, x):
+    # find root using path compression
+    if self.parent[x] != x:
+        self.parent[x] = self.find(self.parent[x])
+    return self.parent[x]
+```
+Our `find(x)` method (seen above) finds the root / "representative" of the tree containing the object of interest. It does so by recursively finding the parent node until the root is found. <BR>
+Additionally, this method implements **path compression** by replacing each traversed node's parent to point directly towards the root node. This allows for future find calls to be quicker and more efficient.
+
+### `union(x, y)`
+```python
+def union(self, x, y):
+    # find roots of both elements
+    root_x = self.find(x)
+    root_y = self.find(y)
+
+    # alr in same component
+    if root_x == root_y:
+        return
+
+    # attach smaller tree to larger tree
+    if self.size[root_x] < self.size[root_y]:
+        root_x, root_y = root_y, root_x
+
+    self.parent[root_y] = root_x
+    self.size[root_x] += self.size[root_y]
+```
+Our `union(x, y)` method (seen above) provides the ability to combine two subsets. It first uses the aforementioned `find(x)` method to find the root of both subsets. With **Union by Size** and each subset's size, the smaller subset's root (and the rest of the subset) becomes a child node of the larger subset's root.  
+
+### `get_components`
+```python
+    def get_components(self):
+        # group elements by their representative root
+        components = {}
+        for x in self.parent:
+            root = self.find(x)
+
+            if root not in components:
+                components[root] = []
+
+            components[root].append(x)
+        return list(components.values())
+```
+Our additional `get_components` method returns a list of all elements by their representative root 
