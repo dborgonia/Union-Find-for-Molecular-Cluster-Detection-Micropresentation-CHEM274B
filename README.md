@@ -62,3 +62,7 @@ Our `union(x, y)` method (seen above) provides the ability to combine two subset
         return list(components.values())
 ```
 Our additional `get_components` method returns a list of all elements by their representative root 
+
+### Notes
+
+Due the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for Github (rejects any file over 100 MB), we were unable to upload the full data file. Instead we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
