@@ -1,0 +1,11 @@
+# Union_Find_Demo.ipynb — Python 3.13
+# Install:  pip install -r Requirements.txt
+
+# Notebook imports
+pandas>=2.2
+numpy>=1.26
+networkx>=3.2
+
+# To run the notebook in JupyterLab
+jupyterlab>=4.0
+ipykernel>=6.29
