@@ -1,6 +1,6 @@
 ### Team Contribution Statement: 
 
-Danielle Borgoniam
+Danielle Borgonia contributed to the introduction slides and data structure diagrams. She also contributed to the `README.md`, drafting the introduction and `UnionFind` Class description. 
 
 Shivali Kanwar
 
