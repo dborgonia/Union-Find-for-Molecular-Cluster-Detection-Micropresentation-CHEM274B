@@ -12,7 +12,7 @@ This GitHub repository contains the `Union_Find_Demo.ipynb `file, which holds th
 This code uses the libraries `pandas`, `numpy`, and `networkx`. 
 
 ## The Data
-To aid in demonstrating our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (refer to the Notes section below). Specifically, we used the `CRISPRGeneEffect` from their publication repository that was built from genome-wide CRISPR knockout screens. 
+To aid in demonstrating our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (refer to the Notes section below). Specifically, we used the `CRISPRGeneEffect` from their publication repository that was built from genome-wide CRISPR knockout screens (Dempster et al., 2021). 
 
 The overall data set looks into the question: **if you knock out gene X in cancer cell line Y with CRISPR, how much does the cancer cell's growth or survival drop?**
 
@@ -74,3 +74,11 @@ Our additional `get_components` method returns a list of all elements by their r
 ### Notes
 
 While the full data set was used for the `Union_Find_Demo.ipynb`, only the first 1000 rows were uploaded to the github repo. Due to the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for GitHub (rejects any file over 100 MB), we were unable to upload the full data file. Instead, we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
+
+## References
+
+1. Dempster, J. M., Boyle, I., Vazquez, F., Root, D. E., Boehm, J. S., Hahn, W. C., Tsherniak, A., & McFarland, J. M. (2021). Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects. *Genome Biology*, 22, 343. https://doi.org/10.1186/s13059-021-02540-7
+
+2. DepMap, Broad (2026). DepMap 26Q3 Public. Figshare+. Dataset. https://depmap.org/portal/
+
+3. DepMap: The Cancer Dependency Map Project at Broad Institute. https://depmap.org/portal/
