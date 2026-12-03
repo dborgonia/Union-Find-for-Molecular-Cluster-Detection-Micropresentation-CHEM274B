@@ -9,10 +9,18 @@ This repository outlines the code used for our micro-presentation on union-find 
 
 This GitHub repository contains the `Union_Find_Demo.ipynb `file, which holds the primary code used for this project. Additionally, the `Requirements.txt` file contains the necessary packages to run the file, which can all be installed with a single command: 'pip install -r Requirements.txt.'
 
-This code uses the libraries `pandas` and `numpy`. 
+This code uses the libraries `pandas`, `numpy`, and `networkx`. 
 
 ## The Data
-To aid in demonstrating our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (refer to the Notes section below). Specifically, we used the `CRISPRGeneEffect` from their publication repository. 
+To aid in demonstrating our code, we utilized published data from Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects (refer to the Notes section below). Specifically, we used the `CRISPRGeneEffect` from their publication repository that was built from genome-wide CRISPR knockout screens. 
+
+The overall data set looks into the question: **if you knock out gene X in cancer cell line Y with CRISPR, how much does the cancer cell's growth or survival drop?**
+
+The rows are different cancer cell lines with unique `ModelIDs`. The columns are different genes with `SYMBOL (EntrezID)`. The cell value represents Chronos gene effect score where:
+1. NaN means the gene wasn't screened or was filtered
+2. 0 means the gene knockout had no effect on growth
+3. Negative value means the knockout reduces fitness, so the cancer cell depends on that gene
+4. Positive value potentially means the knockout gives a mild growth advantage 
 
 ## The Code
 For our implementation, we designed a `Unionfind` class with three methods: `find(x)`, `union(x, y)`, and `get_components`. 
@@ -65,4 +73,4 @@ Our additional `get_components` method returns a list of all elements by their r
 
 ### Notes
 
-Due to the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for GitHub (rejects any file over 100 MB), we were unable to upload the full data file. Instead, we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
+While the full data set was used for the `Union_Find_Demo.ipynb`, only the first 1000 rows were uploaded to the github repo. Due to the size of our data file `"CRISPRGeneEffect.csv"` being larger than the accepted size for GitHub (rejects any file over 100 MB), we were unable to upload the full data file. Instead, we provided a subset of the csv file. Here is the [link](https://depmap.org/portal/data_page/?tab=allData&releasename=DepMap%20Public%2026Q3&filename=CRISPRGeneEffect.csv) to where we found and downloaded the `"CRISPRGeneEffect.csv"` file. 
