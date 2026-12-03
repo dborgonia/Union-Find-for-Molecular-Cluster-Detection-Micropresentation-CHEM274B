@@ -2,7 +2,7 @@
 
 Danielle Borgonia contributed to the introduction slides and data structure diagrams. She also contributed to the `README.md`, drafting the introduction and `UnionFind` Class description. 
 
-Shivali Kanwar
+Shivali Kanwar wrote the molecular science application slide and found a dataset to use for the Union-Find algorithm. She also performed some minor edits to the 'README.md' file.
 
 Sia Puri
 
